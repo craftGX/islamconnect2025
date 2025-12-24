@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reconnecte-toi en 3 minutes</title>
+    <style>
+      :root {
+        --bg-dark: #050814;
+        --card-bg: #0b1020;
+        --accent-blue: #00a9e0;
+        --accent-green: #39ff14;
+        --accent-soft: #1e293b;
+        --text-main: #f9fafb;
+        --text-muted: #9ca3af;
+        --danger: #f97373;
+        --border: #1f2937;
+        --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.6);
+        --radius-lg: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #0f172a 0, var(--bg-dark) 45%, #020617 100%);
+        color: var(--text-main);
+        display: flex;
+        justify-content: center;
+        padding: 16px 10px;
+      }
+
+      .app {
+        width: 100%;
+        max-width: 960px;
+        background: linear-gradient(135deg, rgba(0, 169, 224, 0.08), rgba(57, 255, 20, 0.06));
+        border-radius: 22px;
+        padding: 18px 14px 22px;
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .title-block {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.3rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--accent-green);
+        text-shadow: 0 0 8px rgba(57, 255, 20, 0.65);
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+
+      .pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        align-self: flex-start;
+      }
+
+      .pill-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--accent-green) 0, #15803d 65%, transparent 100%);
+        box-shadow: 0 0 16px rgba(57, 255, 20, 0.7);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .card {
+        background: radial-gradient(
+          circle at top left,
+          rgba(0, 169, 224, 0.25),
+          rgba(15, 23, 42, 0.98) 45%
+        );
+        border-radius: var(--radius-lg);
+        padding: 16px 14px 14px;
+        border: 1px solid rgba(51, 65, 85, 0.8);
+        box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .card-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .badge {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.67rem;
+        border: 1px solid rgba(148, 163, 184, 0.55);
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95));
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .section-label {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .verse-box,
+      .hadith-box,
+      .action-box {
+        border-radius: 14px;
+        padding: 10px 11px;
+        margin-bottom: 8px;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(51, 65, 85, 0.9);
+      }
+
+      .verse-box {
+        border-left: 3px solid var(--accent-blue);
+      }
+
+      .hadith-box {
+        border-left: 3px solid #facc15;
+      }
+
+      .action-box {
+        border-left: 3px solid var(--accent-green);
+      }
+
+      .arabic {
+        font-family: "Scheherazade", "Amiri", system-ui, sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        text-align: right;
+        margin-bottom: 4px;
+      }
+
+      .content-text {
+        font-size: 0.86rem;
+        line-height: 1.5;
+        color: var(--text-main);
+      }
+
+      .ref {
+        margin-top: 4px;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        text-align: right;
+      }
+
+      .action-title {
+        font-weight: 600;
+        font-size: 0.88rem;
+        margin-bottom: 3px;
+        color: var(--accent-green);
+      }
+
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 6px;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .btn {
+        border-radius: 999px;
+        padding: 7px 14px;
+        border: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: transform 0.07s ease, box-shadow 0.12s ease, background 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent-green), #4ade80);
+        color: #052e16;
+        box-shadow: 0 12px 18px rgba(22, 163, 74, 0.45);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 26px rgba(22, 163, 74, 0.55);
+      }
+
+      .btn-secondary {
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--text-muted);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(15, 23, 42, 1);
+        transform: translateY(-0.5px);
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #f97373, #b91c1c);
+        color: #fef2f2;
+        box-shadow: 0 10px 18px rgba(220, 38, 38, 0.5);
+      }
+
+      .btn-danger:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 24px rgba(220, 38, 38, 0.65);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        color: var(--text-muted);
+        padding: 4px 9px;
+        font-size: 0.72rem;
+      }
+
+      .btn-ghost.active {
+        border-color: var(--accent-blue);
+        color: var(--accent-blue);
+      }
+
+      .tag {
+        border-radius: 999px;
+        padding: 3px 8px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+
+      .message-bar {
+        margin-top: 10px;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+        text-align: center;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        color: var(--accent-green);
+        min-height: 20px;
+      }
+
+      .timer {
+        margin-top: 6px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .timer span {
+        color: var(--accent-blue);
+        font-weight: 600;
+      }
+
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .stat-card {
+        border-radius: 12px;
+        padding: 6px 9px;
+        background: radial-gradient(circle at top, rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 1));
+        border: 1px solid rgba(30, 64, 175, 0.7);
+        font-size: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .stat-label {
+        color: var(--text-muted);
+      }
+
+      .stat-value {
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .stat-main {
+        color: var(--accent-green);
+      }
+
+      .stat-streak {
+        color: var(--accent-blue);
+      }
+
+      .stat-total {
+        color: #facc15;
+      }
+
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .history-list {
+        max-height: 260px;
+        overflow: auto;
+        margin-top: 6px;
+      }
+
+      .history-item {
+        border-radius: 10px;
+        padding: 6px 8px;
+        margin-bottom: 6px;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(51, 65, 85, 0.9);
+        font-size: 0.78rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .history-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .history-date {
+        color: var(--text-muted);
+      }
+
+      .history-theme {
+        color: var(--accent-blue);
+      }
+
+      .history-status {
+        font-size: 0.76rem;
+      }
+
+      .fav-indicator {
+        color: #facc15;
+        margin-left: 4px;
+      }
+
+      .empty {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 6px;
+      }
+
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 1.05rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="title-block">
+          <h1>Reconnecte-toi en 3 minutes</h1>
+          <p class="subtitle">
+            À chaque ouverture : un verset, un hadith, une action concrète pour ta journée.
+          </p>
+        </div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Rappel quotidien</span>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- Rappel du jour -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Rappel du jour</div>
+            <div class="badge" id="dayInfo">—</div>
+          </div>
+
+          <div class="filter-row">
+            <button class="btn-ghost active" data-theme="all" id="btnThemeAll">Tous</button>
+            <button class="btn-ghost" data-theme="dhikr" id="btnThemeDhikr">Dhikr / cœur</button>
+            <button class="btn-ghost" data-theme="sadaqa" id="btnThemeSadaqa">Sadaqa</button>
+            <button class="btn-ghost" data-theme="langue" id="btnThemeLangue">Langue</button>
+            <button class="btn-ghost" data-theme="salat" id="btnThemeSalat">Salat</button>
+            <button class="btn-ghost" data-theme="autres" id="btnThemeAutres">Autres</button>
+          </div>
+
+          <div>
+            <div class="section-label">Verset (résumé)</div>
+            <div class="verse-box">
+              <div class="arabic" id="verseArabic">...</div>
+              <div class="content-text" id="verseTranslation"></div>
+              <div class="ref" id="verseRef"></div>
+            </div>
+
+            <div class="section-label">Hadith (résumé)</div>
+            <div class="hadith-box">
+              <div class="content-text" id="hadithText"></div>
+              <div class="ref" id="hadithRef"></div>
+            </div>
+
+            <div class="section-label">Action pratique</div>
+            <div class="action-box">
+              <div class="action-title" id="actionTitle"></div>
+              <div class="content-text" id="actionText"></div>
+              <div class="meta-row">
+                <span class="tag" id="actionTag"></span>
+                <span id="completedStatus"></span>
+              </div>
+              <div class="timer">Minuteur symbolique : <span id="timerDisplay">03:00</span></div>
+            </div>
+
+            <div class="btn-row">
+              <button id="btnDone" class="btn btn-primary" type="button">Action accomplie</button>
+              <button id="btnNew" class="btn btn-secondary" type="button">Nouveau rappel</button>
+              <button id="btnToggleFav" class="btn btn-secondary" type="button">
+                Ajouter aux favoris
+              </button>
+            </div>
+
+            <div class="message-bar" id="message"></div>
+          </div>
+        </section>
+
+        <!-- Stats + historique -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Progression</div>
+            <div class="badge">LocalStorage</div>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-card">
+              <span class="stat-label">Actions accomplies</span>
+              <span class="stat-value stat-main" id="statCompleted">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Meilleure série</span>
+              <span class="stat-value stat-streak" id="statBestStreak">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total jours suivis</span>
+              <span class="stat-value stat-total" id="statTotalDays">0</span>
+            </div>
+          </div>
+
+          <div class="card-header" style="margin-top: 4px">
+            <div class="card-title" style="font-size: 0.82rem">Derniers rappels</div>
+            <button id="btnResetAll" class="btn btn-danger" type="button" style="font-size: 0.7rem">
+              Reset complet
+            </button>
+          </div>
+
+          <div class="history-list" id="historyList"></div>
+          <div class="empty" id="historyEmpty">Aucun historique pour le moment.</div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "reconnecte_v2";
+
+      const verseArabicEl = document.getElementById("verseArabic");
+      const verseTranslationEl = document.getElementById("verseTranslation");
+      const verseRefEl = document.getElementById("verseRef");
+      const hadithTextEl = document.getElementById("hadithText");
+      const hadithRefEl = document.getElementById("hadithRef");
+      const actionTitleEl = document.getElementById("actionTitle");
+      const actionTextEl = document.getElementById("actionText");
+      const actionTagEl = document.getElementById("actionTag");
+      const completedStatusEl = document.getElementById("completedStatus");
+      const dayInfoEl = document.getElementById("dayInfo");
+      const btnDone = document.getElementById("btnDone");
+      const btnNew = document.getElementById("btnNew");
+      const btnToggleFav = document.getElementById("btnToggleFav");
+      const btnResetAll = document.getElementById("btnResetAll");
+      const messageEl = document.getElementById("message");
+      const timerDisplayEl = document.getElementById("timerDisplay");
+
+      const statCompletedEl = document.getElementById("statCompleted");
+      const statBestStreakEl = document.getElementById("statBestStreak");
+      const statTotalDaysEl = document.getElementById("statTotalDays");
+      const historyListEl = document.getElementById("historyList");
+      const historyEmptyEl = document.getElementById("historyEmpty");
+
+      const themeButtons = {
+        all: document.getElementById("btnThemeAll"),
+        dhikr: document.getElementById("btnThemeDhikr"),
+        sadaqa: document.getElementById("btnThemeSadaqa"),
+        langue: document.getElementById("btnThemeLangue"),
+        salat: document.getElementById("btnThemeSalat"),
+        autres: document.getElementById("btnThemeAutres"),
+      };
+
+      let currentTheme = "all";
+      let currentReminderId = null;
+      let timerInterval = null;
+      let timerSeconds = 180;
+
+      const reminders = [
+        {
+          id: "set1",
+          theme: "dhikr",
+          verseArabic: "فَاذْكُرُونِي أَذْكُرْكُمْ",
+          verseTranslation: "Invoquez-Moi, Je vous invoquerai. (sens approché)",
+          verseRef: "Sourate Al-Baqara, 2:152",
+          hadithText:
+            "Le rappel d’Allah apaise le cœur du croyant et l’accompagne à chaque instant (sens global).",
+          hadithRef: "Sens général de plusieurs ahadith sur le dhikr.",
+          actionTitle: "3 minutes de dhikr conscient",
+          actionText:
+            "Trouve un endroit calme, coupe les écrans et récite un dhikr simple (par exemple : « Subhan Allah, Alhamdulillah, Allahu Akbar ») en réfléchissant à son sens.",
+          tag: "Dhikr / cœur",
+        },
+        {
+          id: "set2",
+          theme: "sadaqa",
+          verseArabic: "وَمَا تُقَدِّمُوا لِأَنْفُسِكُمْ مِنْ خَيْرٍ تَجِدُوهُ عِنْدَ اللَّهِ",
+          verseTranslation:
+            "Tout bien que vous avancez pour vous-mêmes, vous le retrouverez auprès d’Allah. (sens approché)",
+          verseRef: "Sourate Al-Baqara, 2:110",
+          hadithText:
+            "Chaque forme de bienfaisance, même minime, est considérée comme une aumône (sens global).",
+          hadithRef: "Sens tiré de plusieurs ahadith sur la sadaqa.",
+          actionTitle: "Une bonne action discrète",
+          actionText:
+            "Fais aujourd’hui une aumône ou un service utile sans rien dire à personne. Considère-la comme un secret entre toi et Allah.",
+          tag: "Sadaqa / comportement",
+        },
+        {
+          id: "set3",
+          theme: "autres",
+          verseArabic: "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+          verseTranslation: "Avec la difficulté vient certes une facilité. (sens approché)",
+          verseRef: "Sourate Ash-Sharh, 94:6",
+          hadithText:
+            "Tout ce qui arrive au croyant est un bien pour lui, qu’il s’agisse d’une joie ou d’une épreuve (sens global).",
+          hadithRef: "Sens d’un hadith sur la patience et la reconnaissance.",
+          actionTitle: "Écrire ton épreuve et ta facilité",
+          actionText:
+            "Prends 3 minutes pour écrire une difficulté que tu vis et au moins deux bienfaits qu’Allah t’a donnés malgré cette situation.",
+          tag: "Patience / gratitude",
+        },
+        {
+          id: "set4",
+          theme: "langue",
+          verseArabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا",
+          verseTranslation:
+            "Ô vous qui avez cru ! Craignez Allah et parlez avec droiture. (sens approché)",
+          verseRef: "Sourate Al-Ahzab, 33:70",
+          hadithText:
+            "Que celui qui croit en Allah et au Jour dernier dise du bien ou se taise (sens global).",
+          hadithRef: "Sens d’un hadith rapporté dans les recueils authentiques.",
+          actionTitle: "Une parole utile ou le silence",
+          actionText:
+            "Avant d’envoyer ton prochain message ou de parler, pose-toi 3 secondes et demande-toi : est-ce utile, bienveillant ou nécessaire ? Ajuste ta parole en conséquence.",
+          tag: "Langue / comportement",
+        },
+        {
+          id: "set5",
+          theme: "salat",
+          verseArabic: "وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ",
+          verseTranslation: "Cherchez aide dans la patience et la prière. (sens approché)",
+          verseRef: "Sourate Al-Baqara, 2:45",
+          hadithText:
+            "Le Prophète se tournait vers la prière lorsqu’une affaire importante ou une épreuve survenait (sens global).",
+          hadithRef: "Sens de plusieurs ahadith sur la prière.",
+          actionTitle: "Deux unités de prière de besoin",
+          actionText:
+            "Si tu peux, prie deux unités de prière (nafila) aujourd’hui avec concentration, en demandant à Allah de t’aider dans un besoin précis.",
+          tag: "Salat / tawakkul",
+        },
+        {
+          id: "set6",
+          theme: "parents",
+          verseArabic: "وَبِالْوَالِدَيْنِ إِحْسَانًا",
+          verseTranslation: "Et sois bienfaisant envers tes parents. (sens approché)",
+          verseRef: "Sourate Al-Isra, 17:23",
+          hadithText:
+            "La satisfaction d’Allah est liée à la satisfaction des parents, et Sa colère à leur colère (sens global).",
+          hadithRef: "Sens d’un hadith connu sur les parents.",
+          actionTitle: "Prendre des nouvelles de tes parents",
+          actionText:
+            "Prends le temps aujourd’hui d’appeler ou de rendre visite à tes parents, ou au moins leur envoyer un message sincère de gratitude.",
+          tag: "Parents / famille",
+        },
+        {
+          id: "set7",
+          theme: "intention",
+          verseArabic: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
+          verseTranslation: "Les actes ne valent que par les intentions. (sens approché)",
+          verseRef: "Rappel du principe célèbre sur l’intention",
+          hadithText: "Chaque acte est jugé selon l’intention qui le motive (sens global).",
+          hadithRef: "Sens du hadith au début de nombreux recueils.",
+          actionTitle: "Renouveler ton intention",
+          actionText:
+            "Choisis une action que tu fais déjà (travail, étude, ménage, sport) et prends 1 minute pour la rattacher à une intention pour Allah avant de la faire.",
+          tag: "Sincérité / intention",
+        },
+        {
+          id: "set8",
+          theme: "dhikr",
+          verseArabic: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+          verseTranslation:
+            "C’est par le rappel d’Allah que les cœurs se tranquillisent. (sens approché)",
+          verseRef: "Sourate Ar-Ra'd, 13:28",
+          hadithText:
+            "Les assemblées de rappel sont décrites comme des jardins du Paradis sur terre (sens global).",
+          hadithRef: "Sens tiré de plusieurs ahadith sur les cercles de dhikr.",
+          actionTitle: "Dhikr en marchant",
+          actionText:
+            "Pendant un court déplacement aujourd’hui (marcher, monter des escaliers, trajet), occupe ta langue par un dhikr simple au lieu de scroller.",
+          tag: "Dhikr / quotidien",
+        },
+        {
+          id: "set9",
+          theme: "sadaqa",
+          verseArabic:
+            "مَثَلُ الَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ",
+          verseTranslation:
+            "L’exemple de ceux qui dépensent pour Allah est celui d’une graine qui donne de multiples épis. (sens approché)",
+          verseRef: "Sourate Al-Baqara, 2:261",
+          hadithText:
+            "Une petite aumône sincère peut être multipliée jusqu’à devenir immense auprès d’Allah (sens global).",
+          hadithRef: "Sens de plusieurs ahadith sur la multiplication des bonnes actions.",
+          actionTitle: "Micro-sadaqa aujourd’hui",
+          actionText:
+            "Donne aujourd’hui une petite somme, même symbolique, ou un objet, ou une compétence (aide) dans l’intention de sadaqa pour Allah.",
+          tag: "Sadaqa / générosité",
+        },
+        {
+          id: "set10",
+          theme: "langue",
+          verseArabic: "مَا يَلْفِظُ مِنْ قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ",
+          verseTranslation:
+            "Pas une parole qu’il prononce sans qu’un observateur prêt à l’inscrire ne soit présent. (sens approché)",
+          verseRef: "Sourate Qaf, 50:18",
+          hadithText: "La langue est ce qui fait tomber le plus les gens en Enfer (sens global).",
+          hadithRef: "Sens d’un hadith sur la gravité de la langue.",
+          actionTitle: "Surveiller un groupe / discussion",
+          actionText:
+            "Choisis un groupe ou une discussion où tu participes souvent et, aujourd’hui, engage-toi à ne poster que ce qui apporte un vrai bien.",
+          tag: "Langue / réseaux",
+        },
+        {
+          id: "set11",
+          theme: "salat",
+          verseArabic: "إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ",
+          verseTranslation: "La prière préserve des turpitudes et du blâmable. (sens approché)",
+          verseRef: "Sourate Al-Ankabut, 29:45",
+          hadithText:
+            "La prière est la première chose sur laquelle le serviteur sera jugé au Jour dernier (sens global).",
+          hadithRef: "Sens de plusieurs ahadith sur l’importance de la salat.",
+          actionTitle: "Une prière plus concentrée",
+          actionText:
+            "Choisis une des cinq prières d’aujourd’hui et fais un effort particulier pour la prier lentement, en comprenant au minimum ce que tu récites.",
+          tag: "Salat / khushou'",
+        },
+        {
+          id: "set12",
+          theme: "parents",
+          verseArabic: "وَقُلْ رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+          verseTranslation:
+            "Dis : ‘Seigneur, fais-leur miséricorde comme ils m’ont élevé tout petit’. (sens approché)",
+          verseRef: "Sourate Al-Isra, 17:24",
+          hadithText:
+            "Un homme peut être élevé en degrés au Paradis grâce aux invocations que fait son enfant pour lui après sa mort (sens global).",
+          hadithRef: "Sens d’ahadith sur le fait d’invoquer pour les parents.",
+          actionTitle: "Doua pour tes parents",
+          actionText:
+            "Prends 2 minutes après une prière aujourd’hui pour invoquer pour tes parents, vivants ou décédés, de manière détaillée et sincère.",
+          tag: "Parents / dou'a",
+        },
+        {
+          id: "set13",
+          theme: "habitude",
+          verseArabic: "وَعَجِلْتُ إِلَيْكَ رَبِّ لِتَرْضَىٰ",
+          verseTranslation:
+            "Je me suis empressé vers Toi, Seigneur, afin que Tu sois satisfait. (sens approché)",
+          verseRef: "Sourate Taha, 20:84",
+          hadithText:
+            "Les actes les plus aimés d’Allah sont ceux faits avec constance, même s’ils sont peu nombreux (sens global).",
+          hadithRef: "Sens d’un hadith sur la persévérance.",
+          actionTitle: "Poser une petite habitude",
+          actionText:
+            "Choisis une mini habitude (1 page de Coran, 1 invocation, 1 bonne action) et engage-toi à la faire chaque jour une semaine, même si elle semble petite.",
+          tag: "Habitude / constance",
+        },
+        {
+          id: "set14",
+          theme: "dhikr",
+          verseArabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا",
+          verseTranslation:
+            "Ô vous qui avez cru ! Invoquez Allah d’un rappel abondant. (sens approché)",
+          verseRef: "Sourate Al-Ahzab, 33:41",
+          hadithText:
+            "Une langue constamment dans le rappel fait partie des meilleures provisions du croyant (sens global).",
+          hadithRef: "Sens général de plusieurs ahadith.",
+          actionTitle: "Remplacer un réflexe",
+          actionText:
+            "Identifie un moment où tu sors ton téléphone par réflexe (file d’attente, lit, transport) et, aujourd’hui, remplace-le par un court dhikr.",
+          tag: "Dhikr / habitudes",
+        },
+        {
+          id: "set15",
+          theme: "sadaqa",
+          verseArabic: "لَنْ تَنَالُوا الْبِرَّ حَتَّى تُنْفِقُوا مِمَّا تُحِبُّونَ",
+          verseTranslation:
+            "Vous n’atteindrez la piété que lorsque vous dépenserez de ce que vous aimez. (sens approché)",
+          verseRef: "Sourate Al-Imran, 3:92",
+          hadithText:
+            "Une aumône donnée alors qu’on la ressent dans son cœur a une grande valeur (sens global).",
+          hadithRef: "Sens général de plusieurs textes sur l’aumône sincère.",
+          actionTitle: "Donner de ce que tu aimes",
+          actionText:
+            "Choisis aujourd’hui quelque chose que tu aimes (un objet, un peu d’argent, du temps précieux) et offre-le sincèrement à quelqu’un qui en a besoin.",
+          tag: "Sadaqa / sacrifice",
+        },
+        {
+          id: "set16",
+          theme: "coran",
+          verseArabic: "كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ",
+          verseTranslation:
+            "Un Livre béni que Nous t’avons révélé afin qu’ils méditent ses versets. (sens approché)",
+          verseRef: "Sourate Sad, 38:29",
+          hadithText:
+            "Le meilleur d’entre vous est celui qui apprend le Coran et l’enseigne (sens global).",
+          hadithRef: "Sens d’un hadith sur le mérite du Coran.",
+          actionTitle: "Lire avec méditation",
+          actionText:
+            "Lis aujourd’hui quelques versets avec une traduction, puis écris une seule phrase sur ce que tu as compris ou ce que cela change pour toi.",
+          tag: "Coran / tadabbur",
+        },
+        {
+          id: "set17",
+          theme: "coran",
+          verseArabic: "وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا",
+          verseTranslation: "Et récite le Coran avec une récitation mesurée. (sens approché)",
+          verseRef: "Sourate Al-Muzzammil, 73:4",
+          hadithText: "On embellit le Coran par la voix et par la concentration (sens global).",
+          hadithRef: "Sens de plusieurs ahadith sur la récitation.",
+          actionTitle: "Récitation lente",
+          actionText:
+            "Choisis une petite sourate que tu connais déjà et récite-la aujourd’hui plus lentement que d’habitude, en articulant chaque mot.",
+          tag: "Coran / récitation",
+        },
+        {
+          id: "set18",
+          theme: "jeune",
+          verseArabic: "وَأَنْ تَصُومُوا خَيْرٌ لَكُمْ",
+          verseTranslation:
+            "Jeûner est meilleur pour vous, si seulement vous saviez. (sens approché)",
+          verseRef: "Sourate Al-Baqara, 2:184",
+          hadithText:
+            "Le jeûne est un bouclier pour le croyant, protégeant son comportement (sens global).",
+          hadithRef: "Sens d’un hadith sur le jeûne.",
+          actionTitle: "Jeûne ou mini-privation",
+          actionText:
+            "Si tu peux, prévois un jour de jeûne surérogatoire cette semaine. Sinon, choisis aujourd’hui un plaisir licite (dessert, réseau, jeu) et prive-t’en pour Allah.",
+          tag: "Jeûne / discipline",
+        },
+        {
+          id: "set19",
+          theme: "fraternite",
+          verseArabic: "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ",
+          verseTranslation: "Les croyants ne sont que des frères. (sens approché)",
+          verseRef: "Sourate Al-Hujurat, 49:10",
+          hadithText:
+            "Aimer pour son frère ce que l’on aime pour soi-même fait partie de la foi (sens global).",
+          hadithRef: "Sens d’un hadith sur la fraternité.",
+          actionTitle: "Renforcer un lien",
+          actionText:
+            "Envoie aujourd’hui un message sincère d’encouragement ou d’appréciation à un frère / une sœur en Allah avec qui tu as peu parlé récemment.",
+          tag: "Fraternité / liens",
+        },
+        {
+          id: "set20",
+          theme: "repentir",
+          verseArabic:
+            "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",
+          verseTranslation:
+            "Ô Mes serviteurs qui avez commis des excès à votre propre détriment, ne désespérez pas de la miséricorde d’Allah. (sens approché)",
+          verseRef: "Sourate Az-Zumar, 39:53",
+          hadithText:
+            "Allah se réjouit du repentir de Son serviteur plus qu’un homme qui retrouve sa monture perdue dans le désert (sens global).",
+          hadithRef: "Sens d’un hadith sur le repentir.",
+          actionTitle: "Quelques minutes de tawba",
+          actionText:
+            "Prends 3 minutes pour te rappeler un péché qui te pèse, regrette-le sincèrement, demande pardon et réfléchis à un moyen concret de ne pas y retourner.",
+          tag: "Repentir / miséricorde",
+        },
+        {
+          id: "set21",
+          theme: "sincerite",
+          verseArabic: "وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ",
+          verseTranslation:
+            "Il ne leur a été ordonné que d’adorer Allah en Lui vouant un culte exclusif. (sens approché)",
+          verseRef: "Sourate Al-Bayyina, 98:5",
+          hadithText:
+            "Celui qui agit pour être vu des gens ne reçoit de récompense que d’eux (sens global).",
+          hadithRef: "Sens d’ahadith sur l’ostentation.",
+          actionTitle: "Vérifier ton intention cachée",
+          actionText:
+            "Choisis une action de bien que tu fais souvent et demande-toi honnêtement : si personne ne le voyait, est-ce que je la ferais quand même ?",
+          tag: "Sincérité / riyâ",
+        },
+        {
+          id: "set22",
+          theme: "patience",
+          verseArabic: "وَاللَّهُ يُحِبُّ الصَّابِرِينَ",
+          verseTranslation: "Allah aime les endurants. (sens approché)",
+          verseRef: "Sourate Al-Imran, 3:146",
+          hadithText:
+            "Personne n’a reçu un don meilleur et plus vaste que la patience (sens global).",
+          hadithRef: "Sens d’un hadith sur la patience.",
+          actionTitle: "Choisir la réaction patiente",
+          actionText:
+            "Dans la prochaine contrariété (retard, parole blessante, attente), retiens-toi de réagir violemment et choisis une réponse calme pour Allah.",
+          tag: "Patience / caractère",
+        },
+        {
+          id: "set23",
+          theme: "regard",
+          verseArabic: "قُلْ لِلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ",
+          verseTranslation: "Dis aux croyants de baisser leurs regards. (sens approché)",
+          verseRef: "Sourate An-Nour, 24:30",
+          hadithText:
+            "Le regard est une flèche empoisonnée qui atteint le cœur si on ne la détourne pas (sens global).",
+          hadithRef: "Sens d’ahadith sur le regard.",
+          actionTitle: "Exercice de regard",
+          actionText:
+            "Aujourd’hui, décide de baisser aussitôt ton regard à chaque image ou personne qui pourrait éveiller une tentation, même si c’est difficile.",
+          tag: "Chasteté / regard",
+        },
+        {
+          id: "set24",
+          theme: "temps",
+          verseArabic: "وَالْعَصْرِ • إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ",
+          verseTranslation: "Par le Temps ! L’homme est certes en perdition. (sens approché)",
+          verseRef: "Sourate Al-Asr, 103:1-2",
+          hadithText:
+            "Deux bienfaits sont souvent perdus par les gens : la santé et le temps libre (sens global).",
+          hadithRef: "Sens d’un hadith sur le temps.",
+          actionTitle: "Couper une fuite de temps",
+          actionText:
+            "Identifie un endroit où tu perds du temps (réseaux, vidéos, jeux) et coupe-le aujourd’hui pendant au moins 1 heure au profit d’une action utile.",
+          tag: "Temps / gestion",
+        },
+        {
+          id: "set25",
+          theme: "doua",
+          verseArabic: "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ",
+          verseTranslation:
+            "Votre Seigneur a dit : Invoquez-Moi, Je vous répondrai. (sens approché)",
+          verseRef: "Sourate Ghafir, 40:60",
+          hadithText: "L’invocation est l’essence même de l’adoration (sens global).",
+          hadithRef: "Sens d’un hadith sur la dou'a.",
+          actionTitle: "Doua structurée",
+          actionText:
+            "Prends 3 minutes pour faire une invocation structurée : louange, salat sur le Prophète, demande claire, puis confiance en la réponse d’Allah.",
+          tag: "Dou'a / reliance",
+        },
+        {
+          id: "set26",
+          theme: "bonte",
+          verseArabic: "وَقُولُوا لِلنَّاسِ حُسْنًا",
+          verseTranslation: "Et parlez aux gens de la meilleure façon. (sens approché)",
+          verseRef: "Sourate Al-Baqara, 2:83",
+          hadithText: "Un bon caractère pèse lourd dans la balance au Jour dernier (sens global).",
+          hadithRef: "Sens d’ahadith sur le bon comportement.",
+          actionTitle: "Parole de bien ciblée",
+          actionText:
+            "Choisis une personne autour de toi qui a besoin de soutien et offre-lui aujourd’hui une parole claire de reconnaissance, d’excuse ou d’encouragement.",
+          tag: "Bon caractère / relations",
+        },
+        {
+          id: "set27",
+          theme: "science",
+          verseArabic:
+            "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ",
+          verseTranslation:
+            "Allah élève en degrés ceux d’entre vous qui ont cru et ceux qui ont reçu la science. (sens approché)",
+          verseRef: "Sourate Al-Mujadala, 58:11",
+          hadithText:
+            "Celui qui emprunte un chemin pour rechercher la science, Allah lui facilite un chemin vers le Paradis (sens global).",
+          hadithRef: "Sens d’un hadith sur la science religieuse.",
+          actionTitle: "3 minutes de science utile",
+          actionText:
+            "Lis ou écoute aujourd’hui un court rappel fiable (fiqh, aqida, comportement) et note une seule chose que tu dois mettre en pratique.",
+          tag: "Science / pratique",
+        },
+        {
+          id: "set28",
+          theme: "voisin",
+          verseArabic: "وَالْجَارِ ذِي الْقُرْبَىٰ وَالْجَارِ الْجُنُبِ",
+          verseTranslation:
+            "Sois bienfaisant envers le voisin proche et le voisin lointain. (sens approché)",
+          verseRef: "Sourate An-Nisa, 4:36",
+          hadithText:
+            "Jibril n’a cessé de recommander le voisin au Prophète jusqu’à ce qu’il pense qu’il allait hériter de lui (sens global).",
+          hadithRef: "Sens d’un hadith sur le voisin.",
+          actionTitle: "Petite attention pour un voisin",
+          actionText:
+            "Fais aujourd’hui un geste pour un voisin : un sourire, une aide, un service, un petit cadeau, ou simplement un bonjour sincère.",
+          tag: "Voisin / société",
+        },
+        {
+          id: "set29",
+          theme: "environnement",
+          verseArabic: "وَلَا تُفْسِدُوا فِي الْأَرْضِ بَعْدَ إِصْلَاحِهَا",
+          verseTranslation:
+            "Ne semez pas la corruption sur terre après qu’elle ait été réformée. (sens approché)",
+          verseRef: "Sourate Al-A'raf, 7:56",
+          hadithText: "Enlever un élément nuisible du chemin fait partie de la foi (sens global).",
+          hadithRef: "Sens d’un hadith sur la foi et les actes.",
+          actionTitle: "Nettoyer un petit espace",
+          actionText:
+            "Ramasse aujourd’hui un déchet dans un lieu public ou améliore un petit espace (bureau, chambre, cage d’escalier) avec l’intention d’améliorer la terre.",
+          tag: "Environnement / foi",
+        },
+        {
+          id: "set30",
+          theme: "gratitude",
+          verseArabic: "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
+          verseTranslation: "Si vous êtes reconnaissants, J’augmenterai pour vous. (sens approché)",
+          verseRef: "Sourate Ibrahim, 14:7",
+          hadithText:
+            "Regarde ceux qui ont moins que toi plutôt que ceux qui ont plus, afin de ne pas mépriser les bienfaits d’Allah (sens global).",
+          hadithRef: "Sens d’un hadith sur la gratitude.",
+          actionTitle: "Liste de gratitude ciblée",
+          actionText:
+            "Écris aujourd’hui trois bienfaits précis (santé, relations, opportunités) que tu as tendance à oublier, et dis ‘Alhamdulillah’ en les relisant.",
+          tag: "Gratitude / regard",
+        },
+      ];
+
+      function todayKey() {
+        const d = new Date();
+        return d.toISOString().slice(0, 10);
+      }
+
+      function getState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return {
+              history: [],
+              favorites: [],
+              stats: { completedCount: 0, bestStreak: 0 },
+              lastReminderDate: null,
+              lastReminderId: null,
+            };
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            history: parsed.history || [],
+            favorites: parsed.favorites || [],
+            stats: parsed.stats || { completedCount: 0, bestStreak: 0 },
+            lastReminderDate: parsed.lastReminderDate || null,
+            lastReminderId: parsed.lastReminderId || null,
+          };
+        } catch (e) {
+          return {
+            history: [],
+            favorites: [],
+            stats: { completedCount: 0, bestStreak: 0 },
+            lastReminderDate: null,
+            lastReminderId: null,
+          };
+        }
+      }
+
+      function setState(state) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function randomItem(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function filteredReminders(theme) {
+        if (theme === "all") return reminders;
+        if (theme === "autres")
+          return reminders.filter((r) => !["dhikr", "sadaqa", "langue", "salat"].includes(r.theme));
+        return reminders.filter((r) => r.theme === theme);
+      }
+
+      function randomReminder(theme, excludeId = null) {
+        let list = filteredReminders(theme);
+        if (list.length === 0) list = reminders;
+        if (excludeId) list = list.filter((r) => r.id !== excludeId);
+        if (list.length === 0) list = reminders;
+        return randomItem(list);
+      }
+
+      function setMessage(text, color = "var(--accent-green)") {
+        messageEl.textContent = text;
+        messageEl.style.color = color;
+        if (!text) return;
+        setTimeout(() => {
+          if (messageEl.textContent === text) messageEl.textContent = "";
+        }, 2500);
+      }
+
+      function formatDateLabel(dateStr) {
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString("fr-FR", {
+          weekday: "short",
+          day: "2-digit",
+          month: "2-digit",
+        });
+      }
+
+      function computeStreak(history) {
+        if (history.length === 0) return 0;
+        const doneDays = history
+          .filter((h) => h.completed)
+          .map((h) => h.date)
+          .sort();
+        if (doneDays.length === 0) return 0;
+
+        const today = new Date(todayKey());
+        let streak = 0;
+        let current = new Date(today);
+
+        while (true) {
+          const key = current.toISOString().slice(0, 10);
+          if (doneDays.includes(key)) {
+            streak++;
+            current.setDate(current.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function renderStats(state) {
+        const uniqueDays = Array.from(new Set(state.history.map((h) => h.date))).length;
+        const completed = state.stats.completedCount || 0;
+        const streak = computeStreak(state.history);
+        if (streak > (state.stats.bestStreak || 0)) {
+          state.stats.bestStreak = streak;
+          setState(state);
+        }
+
+        statCompletedEl.textContent = completed.toString();
+        statBestStreakEl.textContent = (state.stats.bestStreak || 0).toString();
+        statTotalDaysEl.textContent = uniqueDays.toString();
+      }
+
+      function renderHistory(state) {
+        const history = [...state.history].sort((a, b) =>
+          a.date > b.date ? -1 : a.date < b.date ? 1 : 0
+        );
+        historyListEl.innerHTML = "";
+        if (history.length === 0) {
+          historyEmptyEl.style.display = "block";
+          return;
+        }
+        historyEmptyEl.style.display = "none";
+
+        const byDate = {};
+        history.forEach((h) => {
+          if (!byDate[h.date]) byDate[h.date] = [];
+          byDate[h.date].push(h);
+        });
+
+        Object.keys(byDate)
+          .sort((a, b) => (a > b ? -1 : 1))
+          .slice(0, 20)
+          .forEach((date) => {
+            const items = byDate[date];
+            const container = document.createElement("div");
+            container.className = "history-item";
+
+            const top = document.createElement("div");
+            top.className = "history-top";
+
+            const left = document.createElement("div");
+            left.innerHTML = `<span class="history-date">${formatDateLabel(date)}</span>`;
+
+            const right = document.createElement("div");
+            right.className = "history-theme";
+            right.textContent = items[0].themeLabel || items[0].theme || "";
+
+            top.appendChild(left);
+            top.appendChild(right);
+            container.appendChild(top);
+
+            items.forEach((h) => {
+              const status = document.createElement("div");
+              status.className = "history-status";
+              const fav =
+                state.favorites && state.favorites.includes(h.reminderId)
+                  ? '<span class="fav-indicator">★</span>'
+                  : "";
+              status.innerHTML = `${h.completed ? "✅" : "⏳"} ${h.actionTitle || "Action"} ${fav}`;
+              container.appendChild(status);
+            });
+
+            historyListEl.appendChild(container);
+          });
+      }
+
+      function renderReminder(reminder, completed, isFavorite) {
+        if (!reminder) return;
+        currentReminderId = reminder.id;
+
+        verseArabicEl.textContent = reminder.verseArabic;
+        verseTranslationEl.textContent = reminder.verseTranslation;
+        verseRefEl.textContent = reminder.verseRef;
+        hadithTextEl.textContent = reminder.hadithText;
+        hadithRefEl.textContent = reminder.hadithRef;
+        actionTitleEl.textContent = reminder.actionTitle;
+        actionTextEl.textContent = reminder.actionText;
+        actionTagEl.textContent = reminder.tag;
+
+        const today = new Date();
+        dayInfoEl.textContent = today.toLocaleDateString("fr-FR", {
+          weekday: "long",
+          day: "2-digit",
+          month: "2-digit",
+        });
+
+        if (completed) {
+          completedStatusEl.textContent = "✅ Accomplie aujourd’hui";
+          completedStatusEl.style.color = "#4ade80";
+        } else {
+          completedStatusEl.textContent = "⏳ À faire";
+          completedStatusEl.style.color = "#facc15";
+        }
+
+        btnToggleFav.textContent = isFavorite ? "Retirer des favoris" : "Ajouter aux favoris";
+
+        resetTimer();
+      }
+
+      function resetTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerSeconds = 180;
+        updateTimerDisplay();
+      }
+
+      function updateTimerDisplay() {
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+        const s = String(timerSeconds % 60).padStart(2, "0");
+        timerDisplayEl.textContent = `${m}:${s}`;
+      }
+
+      function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            setMessage("3 minutes écoulées. Si tu as appliqué, valide l’action.");
+            return;
+          }
+          timerSeconds -= 1;
+          updateTimerDisplay();
+        }, 1000);
+      }
+
+      function initReminder(forceNew = false) {
+        const key = todayKey();
+        const state = getState();
+
+        let reminder;
+        let completed = false;
+
+        if (!forceNew && state.lastReminderDate === key && state.lastReminderId) {
+          reminder =
+            reminders.find((r) => r.id === state.lastReminderId) || randomReminder(currentTheme);
+        } else {
+          const prevId = state.lastReminderDate === key ? state.lastReminderId : null;
+          reminder = randomReminder(currentTheme, prevId);
+          state.lastReminderDate = key;
+          state.lastReminderId = reminder.id;
+          setState(state);
+        }
+
+        const todayEntry = state.history.find(
+          (h) => h.date === key && h.reminderId === reminder.id
+        );
+        completed = !!(todayEntry && todayEntry.completed);
+
+        const isFavorite = state.favorites && state.favorites.includes(reminder.id);
+
+        renderReminder(reminder, completed, isFavorite);
+        renderStats(state);
+        renderHistory(state);
+      }
+
+      function toggleFavorite() {
+        const state = getState();
+        if (!currentReminderId) return;
+        const favs = new Set(state.favorites || []);
+        if (favs.has(currentReminderId)) {
+          favs.delete(currentReminderId);
+          setMessage("Rappel retiré des favoris.", "var(--text-muted)");
+        } else {
+          favs.add(currentReminderId);
+          setMessage("Rappel ajouté aux favoris.");
+        }
+        state.favorites = Array.from(favs);
+        setState(state);
+
+        const isFavorite = favs.has(currentReminderId);
+        btnToggleFav.textContent = isFavorite ? "Retirer des favoris" : "Ajouter aux favoris";
+        renderHistory(state);
+      }
+
+      function validateAction() {
+        const key = todayKey();
+        const state = getState();
+        if (!currentReminderId) return;
+
+        const reminder = reminders.find((r) => r.id === currentReminderId);
+        if (!reminder) return;
+
+        let todayEntry = state.history.find(
+          (h) => h.date === key && h.reminderId === currentReminderId
+        );
+        if (todayEntry && todayEntry.completed) {
+          setMessage("Tu as déjà validé cette action aujourd’hui.");
+        } else {
+          if (!todayEntry) {
+            todayEntry = {
+              date: key,
+              reminderId: currentReminderId,
+              theme: reminder.theme,
+              themeLabel: reminder.tag,
+              actionTitle: reminder.actionTitle,
+              completed: true,
+              completedAt: new Date().toISOString(),
+            };
+            state.history.push(todayEntry);
+          } else {
+            todayEntry.completed = true;
+            todayEntry.completedAt = new Date().toISOString();
+          }
+          state.stats.completedCount = (state.stats.completedCount || 0) + 1;
+          setState(state);
+          setMessage("Qu’Allah accepte cette petite action. Continue !");
+        }
+
+        const isFavorite = state.favorites && state.favorites.includes(currentReminderId);
+        renderReminder(reminder, true, isFavorite);
+        renderStats(state);
+        renderHistory(state);
+      }
+
+      function newReminderForToday() {
+        const key = todayKey();
+        const state = getState();
+        const currentId = state.lastReminderDate === key ? state.lastReminderId : null;
+        const reminder = randomReminder(currentTheme, currentId);
+        state.lastReminderDate = key;
+        state.lastReminderId = reminder.id;
+        setState(state);
+
+        const todayEntry = state.history.find(
+          (h) => h.date === key && h.reminderId === reminder.id
+        );
+        const completed = !!(todayEntry && todayEntry.completed);
+        const isFavorite = state.favorites && state.favorites.includes(reminder.id);
+
+        renderReminder(reminder, completed, isFavorite);
+        renderStats(state);
+        renderHistory(state);
+        setMessage("Nouveau rappel pour aujourd’hui.");
+      }
+
+      function resetAll() {
+        if (
+          !confirm("Réinitialiser toutes les stats et l’historique ? Cette action est définitive.")
+        )
+          return;
+        const empty = {
+          history: [],
+          favorites: [],
+          stats: { completedCount: 0, bestStreak: 0 },
+          lastReminderDate: null,
+          lastReminderId: null,
+        };
+        setState(empty);
+        currentReminderId = null;
+        initReminder(true);
+        setMessage("Données réinitialisées.", "var(--danger)");
+      }
+
+      function setTheme(theme) {
+        currentTheme = theme;
+        Object.keys(themeButtons).forEach((k) => {
+          if (k === theme) themeButtons[k].classList.add("active");
+          else themeButtons[k].classList.remove("active");
+        });
+        setMessage("Filtre appliqué : " + theme);
+        initReminder(true);
+      }
+
+      btnDone.addEventListener("click", validateAction);
+      btnNew.addEventListener("click", newReminderForToday);
+      btnToggleFav.addEventListener("click", toggleFavorite);
+      btnResetAll.addEventListener("click", resetAll);
+
+      Object.entries(themeButtons).forEach(([theme, btn]) => {
+        btn.addEventListener("click", () => setTheme(theme));
+      });
+
+      timerDisplayEl.addEventListener("click", () => {
+        startTimer();
+        setMessage("Minuteur démarré, reste dans le rappel 3 minutes.");
+      });
+
+      window.addEventListener("load", () => {
+        initReminder(false);
+        updateTimerDisplay();
+      });
+    </script>
+  </body>
+</html>
